@@ -184,6 +184,10 @@
   gap: 4px;
   min-width: 0;
 }
+/* Inputs fill the field; a switch keeps its own size. */
+.znc-field-control > .ant-switch {
+  align-self: flex-start;
+}
 @media (max-width: 767px) {
   .znc-field--rows {
     display: flex;
