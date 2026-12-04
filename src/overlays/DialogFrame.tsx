@@ -1,9 +1,13 @@
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { CloseOutlined } from "@ant-design/icons";
-import { Button, Modal } from "antd";
+import { Button, Modal, version as antdVersion } from "antd";
 import { useZnodeTheme } from "../theme/ZnodeThemeProvider";
 import { cx } from "../utils/cx";
 import { SoftIcon } from "../data-display/EmptyState";
+
+/** antd 6 takes `mask.closable` (its `maskClosable` is deprecated and warns); antd 5 only knows `maskClosable`. */
+const ANTD_6 = Number.parseInt(antdVersion, 10) >= 6;
+const maskProps = (closable: boolean) => (ANTD_6 ? { mask: { closable } } : { maskClosable: closable }) as Record<string, unknown>;
 
 export interface DialogAction {
   label: string;
@@ -112,7 +116,7 @@ export function DialogFrame({
       width={width}
       centered={top === undefined}
       style={top === undefined ? undefined : { top }}
-      maskClosable={maskClosable}
+      {...maskProps(maskClosable)}
       closable={false}
       footer={null}
       getContainer={getContainer}

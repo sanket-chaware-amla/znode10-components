@@ -28,7 +28,7 @@ export interface KpiCardProps {
   /** This figure could not be loaded: a dash and `failedText`. */
   failed?: boolean;
   failedText?: ReactNode;
-  /** A small chip at the top right ("+3 since last refresh"). Announced politely. */
+  /** A small chip under the value ("+3 since last refresh"). Announced politely. */
   delta?: ReactNode;
   /** Buttons at the top right (a menu, an info tip). */
   actions?: ReactNode;
