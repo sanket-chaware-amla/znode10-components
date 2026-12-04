@@ -40,7 +40,7 @@ export function EmptyState({ icon = <InboxOutlined />, title, text, children, la
   if (layout === "inline")
     return (
       <div role="status" className={cx("znc-empty", "znc-empty--inline", className)}>
-        <SoftIcon size={36} iconSize={17}>
+        <SoftIcon size={36} iconSize={18}>
           {icon}
         </SoftIcon>
         <div className="znc-empty-text">

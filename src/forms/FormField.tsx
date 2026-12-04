@@ -20,7 +20,7 @@ export interface FormFieldProps {
   error?: ReactNode;
   /** `stacked` (label above, the default) or `rows` (label on the left, the control beside it). */
   layout?: "stacked" | "rows";
-  /** Width of the label column in `rows` layout. Default 220 px (it shrinks to 140 px). */
+  /** Width of the label column in `rows` layout. Default 180 px, with a 12 px gap to the control. */
   labelWidth?: number;
   /** Spans both columns of a two-column form grid. */
   wide?: boolean;
@@ -46,7 +46,7 @@ export function FormField({
   hint,
   error,
   layout = "stacked",
-  labelWidth = 220,
+  labelWidth = 180,
   wide,
   labelFor = true,
   disabled,

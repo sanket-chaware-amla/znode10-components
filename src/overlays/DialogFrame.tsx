@@ -44,6 +44,8 @@ export interface DialogFrameProps {
   width?: number;
   /** A click on the backdrop closes it. Default false: only Esc and Cancel do. */
   maskClosable?: boolean;
+  /** Esc closes it (calls onCancel). Default true; false where Cancel is a destructive choice. */
+  keyboard?: boolean;
   /** Distance from the top instead of centred. */
   top?: number;
   bodyStyle?: CSSProperties;
@@ -73,6 +75,7 @@ export function DialogFrame({
   headerExtra,
   width = 560,
   maskClosable = false,
+  keyboard = true,
   top,
   bodyStyle,
   getContainer,
@@ -118,6 +121,7 @@ export function DialogFrame({
       style={top === undefined ? undefined : { top }}
       {...maskProps(maskClosable)}
       closable={false}
+      keyboard={keyboard}
       footer={null}
       getContainer={getContainer}
       zIndex={zIndex}
@@ -132,7 +136,7 @@ export function DialogFrame({
         <header className="znc-dialog-header">
           <div className="znc-dialog-heading">
             {badge && (
-              <SoftIcon size={36} iconSize={20} tone={badge.tone}>
+              <SoftIcon size={36} iconSize={18} tone={badge.tone}>
                 {badge.icon}
               </SoftIcon>
             )}

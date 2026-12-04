@@ -23,3 +23,28 @@ export { StatusFilter, type StatusFilterProps, type FilterOption } from "./Statu
 export { FilterChip, AppliedFilters, type FilterChipProps } from "./FilterChip";
 export { Hint, type HintProps } from "./Hint";
 export { HelpTip, type HelpTipProps } from "./HelpTip";
+export { ColorField, tidyColor, DEFAULT_COLOR_FIELD_LABELS, type ColorFieldProps, type ColorFieldLabels } from "./ColorField";
+export {
+  LookupSelect,
+  DEFAULT_LOOKUP_LABELS,
+  type LookupSelectProps,
+  type LookupSelectLabels,
+  type LookupOption,
+  type LookupPage,
+} from "./LookupSelect";
+export { ChoiceTiles, type ChoiceTilesProps, type ChoiceTile } from "./ChoiceTiles";
+export {
+  SchedulePicker,
+  ScheduleSummary,
+  SCHEDULE_VALUE_FORMAT,
+  SCHEDULE_DAY_FORMAT,
+  DEFAULT_SCHEDULE_SUMMARY_LABELS,
+  beforeToday,
+  dayToSchedule,
+  scheduleToDay,
+  scheduleDays,
+  type SchedulePickerProps,
+  type SchedulePickerLabels,
+  type ScheduleSummaryLabels,
+} from "./SchedulePicker";
+export { LocaleControl, type LocaleControlProps, type LocaleOption } from "./LocaleControl";

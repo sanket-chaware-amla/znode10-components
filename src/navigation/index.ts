@@ -3,3 +3,4 @@ export { ListPager, DEFAULT_PAGER_LABELS, type ListPagerProps, type ListPagerLab
 export { PageTabs, type PageTabsProps, type PageTab } from "./PageTabs";
 export { ShellSearch, type ShellSearchProps, type SearchType } from "./ShellSearch";
 export { defaultRenderLink, type RenderLink, type LinkRenderProps } from "./link";
+export { ManageCrumbs, type ManageCrumbsProps } from "./ManageCrumbs";
