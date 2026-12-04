@@ -76,7 +76,8 @@
   line-height: 20px;
   color: var(--znc-color-text);
 }
-.znc-root :where(a, button, input, [tabindex]):focus-visible,
+/* Buttons, links and other targets get an outline; text inputs never do: their field shows the focus (antd border and halo, or the box ring). */
+.znc-root :where(a, button, [tabindex]:not(input)):focus-visible,
 .znc-help:focus-visible,
 .znc-icon-plain:focus-visible,
 .znc-quick-filter:focus-visible,
@@ -429,8 +430,8 @@
   background: var(--znc-nav-active);
   color: var(--znc-color-nav-active-text);
 }
-.znc-top-bar :focus-visible,
-.znc-nav :focus-visible {
+.znc-top-bar :focus-visible:not(input),
+.znc-nav :focus-visible:not(input) {
   outline: 2px solid var(--znc-nav-accent);
   outline-offset: 2px;
 }
@@ -1420,7 +1421,7 @@
   line-height: 20px;
   color: var(--znc-color-text);
 }
-.znc-popup :where(a, button, input, [tabindex]):focus-visible {
+.znc-popup :where(a, button, [tabindex]:not(input)):focus-visible {
   outline: 2px solid var(--znc-focus-ring);
   outline-offset: 2px;
 }
