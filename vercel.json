@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:gallery",
+  "outputDirectory": "gallery-dist",
+  "framework": null
+}

@@ -69,9 +69,11 @@
   ],
   "scripts": {
     "dev": "vite",
+    "build:gallery": "vite build",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "@ant-design/icons": "^5.5.0 || ^6.0.0",
