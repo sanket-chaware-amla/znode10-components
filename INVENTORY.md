@@ -45,6 +45,7 @@ The "Commerce Portal today" column names what the Commerce Portal (`znode10-comm
 | `MultiPicker` | `features/dashboard/MultiPicker.tsx` | nodes (tree), selected, cap, server search, paging, lazy children, groups, labels | dashboard store and account filters |
 | `ColorField`, `tidyColor` | `features/commerceSettingsCreate/OrderStatusCreatePage.tsx` (`ColourField`) | value, presets, contrast pair and minimum, labels | — |
 | `LookupSelect` | `components/LookupSelect.tsx` (`LookupSelect`, `LookupField`) | load (q, page, size), one or many, known labels, All entry, hint, page size, delay, labels | antd Select per page |
+| `RecordSelect` | Commerce Portal Dashboard Store and Account filters (new) | load (q, page, size), rows with initials, description, tag and children, prefix label, All entry, search placeholder, footer hint, page size, delay, cacheKey, popup width | antd Select per page, shares LookupSelect's paging |
 | `ChoiceTiles` | `components/choiceTiles/ChoiceTiles.tsx` | options (label, description, icon, disabled), tile width | — |
 | `SchedulePicker`, `ScheduleSummary` | `components/schedulePicker/SchedulePicker.tsx` | role, value and other end, value format, display format, disabled days, labels | antd DatePicker |
 | `LocaleControl` | `components/addPage/LocaleControl.tsx` | options and change, or read-only name, count and note | — |

@@ -15,6 +15,7 @@ import {
   ManageCrumbs,
   Pill,
   PinnedStrip,
+  RecordSelect,
   RefreshControl,
   RefreshProgress,
   ReorderList,
@@ -29,6 +30,8 @@ import {
   useRefreshCycle,
   type LookupPage,
   type PinnedItem,
+  type RecordOption,
+  type RecordPage,
   type ReorderItem,
   type SaveBusy,
 } from "../../src";
@@ -92,6 +95,101 @@ function LookupDemo() {
             setKnown((k) => ({ ...k, ...labels }));
           }}
         />
+      </FormField>
+    </FormGrid>
+  );
+}
+
+/* Dummy Stores (every fourth has B Stores) and Accounts (each belongs to a Store). */
+const STORE_WORDS = ["Alpha Commerce", "Amla", "Apex", "Copy Of Add Check", "Maxwell's Hardware", "Northwind", "Contoso Supply", "Fabrikam", "Bluebird", "Summit Tools"];
+const RECORD_STORES: RecordOption[] = Array.from({ length: 64 }, (_, i) => {
+  const name = `${STORE_WORDS[i % STORE_WORDS.length]} Store${i >= STORE_WORDS.length ? ` ${Math.floor(i / STORE_WORDS.length) + 1}` : ""}`;
+  const code = `${name.replace(/[^A-Za-z0-9]/g, "").slice(0, 10).toLowerCase()}${String(i + 1).padStart(2, "0")}`;
+  return {
+    value: `s${i + 1}`,
+    label: name,
+    description: `Code: ${code}`,
+    children: i % 4 === 1 ? [{ value: `s${i + 1}-b`, label: `${name} B`, description: `Code: ${code}b`, tag: "B Store" }] : undefined,
+  };
+});
+const RECORD_ACCOUNTS: (RecordOption & { store: string })[] = Array.from({ length: 140 }, (_, i) => {
+  const parent = RECORD_STORES[i % RECORD_STORES.length]!;
+  const store = parent.children && i % 2 ? parent.children[0]! : parent;
+  const name = `${["acc", "abc", "Acme Buyer", "Globex Group", "Initech Ops"][i % 5]}${100 + i}`;
+  return { value: `a${i + 1}`, label: name, description: `Code: ${name.replace(/\s+/g, "").toLowerCase()}`, tag: store.label, store: store.value };
+});
+
+const pageOf = <T extends RecordOption>(rows: T[], q: string, page: number, pageSize: number): Promise<RecordPage> =>
+  new Promise((resolve) => {
+    const term = q.toLowerCase();
+    const hit = (r: RecordOption) => r.label.toLowerCase().includes(term) || String(r.description ?? "").toLowerCase().includes(term);
+    const matches = term ? rows.filter((r) => hit(r) || r.children?.some(hit)) : rows;
+    window.setTimeout(() => resolve({ items: matches.slice((page - 1) * pageSize, page * pageSize), hasMore: page * pageSize < matches.length }), 500);
+  });
+
+function RecordSelectDemo() {
+  const [store, setStore] = useState<string | null>("all");
+  const [account, setAccount] = useState<string | null>("all");
+  const [known, setKnown] = useState<Record<string, string>>({});
+  const storeOnly = store && store !== "all" ? store : null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+        <RecordSelect
+          aria-label="Store"
+          prefix="Store:"
+          width={300}
+          popupWidth={460}
+          value={store}
+          knownLabels={known}
+          allOption={{ value: "all", label: "All Stores" }}
+          searchPlaceholder="Search Stores"
+          footerHint="Search by Store Name or Store Code. Choosing a Store includes its B Stores."
+          load={(q, page, size) => pageOf(RECORD_STORES, q, page, size)}
+          onChange={(v, label) => {
+            setStore(v ?? "all");
+            setAccount("all");
+            if (v && label) setKnown((k) => ({ ...k, [v]: label }));
+          }}
+        />
+        <RecordSelect
+          aria-label="Account"
+          prefix="Account:"
+          width={300}
+          popupWidth={460}
+          value={account}
+          knownLabels={known}
+          cacheKey={storeOnly}
+          allOption={{ value: "all", label: "All Accounts" }}
+          searchPlaceholder="Search Accounts"
+          footerHint={storeOnly ? "Search by Account Name. Only this Store's Accounts are listed." : "Search by Account Name. Choosing an Account sets its Store."}
+          load={(q, page, size) => pageOf(storeOnly ? RECORD_ACCOUNTS.filter((a) => a.store === storeOnly || a.store === `${storeOnly}-b`) : RECORD_ACCOUNTS, q, page, size)}
+          onChange={(v, label, record) => {
+            setAccount(v ?? "all");
+            const owner = record && RECORD_ACCOUNTS.find((a) => a.value === record.value);
+            if (owner) setStore(owner.store);
+            if (v && label) setKnown((k) => ({ ...k, [v]: label, ...(owner?.tag ? { [owner.store]: owner.tag } : null) }));
+          }}
+        />
+      </div>
+      <Labelled label="Values">
+        <code>
+          store={store ?? "none"}, account={account ?? "none"}
+        </code>
+      </Labelled>
+    </div>
+  );
+}
+
+function RecordSelectFieldDemo() {
+  const [value, setValue] = useState<string | null>(null);
+  return (
+    <FormGrid columns={2}>
+      <FormField id="record-store" label="Store" required hint="In a form: the field's label, no prefix, clearable.">
+        <RecordSelect value={value} allowClear placeholder="Choose a Store" load={(q, page, size) => pageOf(RECORD_STORES, q, page, size)} onChange={(v) => setValue(v)} />
+      </FormField>
+      <FormField id="record-store-off" label="Store (disabled)">
+        <RecordSelect value={null} disabled placeholder="Choose a Store" load={(q, page, size) => pageOf(RECORD_STORES, q, page, size)} onChange={() => undefined} />
       </FormField>
     </FormGrid>
   );
@@ -181,6 +279,21 @@ export const moreFormDemos: Demo[] = [
       <Variant title="One value and several" note="57 pretend stores, 10 a page with a 400 ms wait. Scroll the list to load the next page.">
         <LookupDemo />
       </Variant>
+    ),
+  },
+  {
+    key: "record-select",
+    label: "RecordSelect",
+    description: "Picks one record from a long server list with rich rows: initials, name, code line, tag and nested records; loads more as you scroll.",
+    render: () => (
+      <>
+        <Variant title="Store and Account filters" note="64 pretend Stores (some with B Stores) and 140 Accounts, 20 a page with a 500 ms wait. Scroll to the end of the list to load the next page. Choosing an Account sets its Store; choosing a Store limits the Accounts.">
+          <RecordSelectDemo />
+        </Variant>
+        <Variant title="In a form" note="With a FormField label instead of a prefix, clearable, and disabled.">
+          <RecordSelectFieldDemo />
+        </Variant>
+      </>
     ),
   },
   {

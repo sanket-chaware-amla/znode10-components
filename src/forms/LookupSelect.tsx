@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type UIEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode, type UIEvent } from "react";
 import { Select as AntSelect, Spin } from "antd";
 import { selectPopupProps } from "../utils/antd-compat";
 import { cx } from "../utils/cx";
@@ -34,10 +34,10 @@ interface Loaded {
 }
 
 /**
- * Paging, debounced search and lazy loading: nothing loads until the list opens; the first page then, the next when the list is scrolled to
+ * (Internal, shared with RecordSelect.) Paging, debounced search and lazy loading: nothing loads until the list opens; the first page then, the next when the list is scrolled to
  * the end (or does not fill the list yet). Answers to an older search are dropped. Pages are kept per search until `cacheKey` changes.
  */
-function useLookup(load: (q: string, page: number, pageSize: number) => Promise<LookupPage>, pageSize: number, delay: number, cacheKey: unknown) {
+export function useLookup(load: (q: string, page: number, pageSize: number) => Promise<LookupPage>, pageSize: number, delay: number, cacheKey: unknown) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
@@ -110,11 +110,27 @@ function useLookup(load: (q: string, page: number, pageSize: number) => Promise<
 }
 
 /**
- * The list under the select. antd paints each visible row as a plain div with `aria-selected` but no role (the real listbox is a hidden
+ * (Internal, shared with RecordSelect.) The list under the select. antd paints each visible row as a plain div with `aria-selected` but no role (the real listbox is a hidden
  * twin for screen readers); the state is taken off the visible rows so they pass axe's aria-allowed-attr. It also asks for the next page
  * while a short page does not fill the list.
  */
-function LookupPopup({ menu, hint, fetchingMore, loadingMoreText, wantsMore, onNeedMore }: { menu: ReactElement; hint?: string; fetchingMore: boolean; loadingMoreText: string; wantsMore: boolean; onNeedMore: () => void }) {
+export function LookupPopup({
+  menu,
+  hint,
+  footer,
+  fetchingMore,
+  loadingMoreText,
+  wantsMore,
+  onNeedMore,
+}: {
+  menu: ReactElement;
+  hint?: string;
+  footer?: ReactNode;
+  fetchingMore: boolean;
+  loadingMoreText: string;
+  wantsMore: boolean;
+  onNeedMore: () => void;
+}) {
   const holder = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const root = holder.current;
@@ -127,7 +143,8 @@ function LookupPopup({ menu, hint, fetchingMore, loadingMoreText, wantsMore, onN
   }, []);
   useEffect(() => {
     if (!wantsMore) return;
-    const list = holder.current?.querySelector<HTMLElement>(".rc-virtual-list-holder");
+    // The scroll box: `rc-virtual-list-holder` (antd 5), `<prefix>-select-dropdown-list-holder` (antd 6).
+    const list = holder.current?.querySelector<HTMLElement>(".rc-virtual-list-holder, [class$='-list-holder']");
     if (list && list.clientHeight > 0 && list.scrollHeight <= list.clientHeight) onNeedMore();
   });
   return (
@@ -139,6 +156,7 @@ function LookupPopup({ menu, hint, fetchingMore, loadingMoreText, wantsMore, onN
           {loadingMoreText}
         </div>
       )}
+      {footer && <div className="znc-lookup-footer">{footer}</div>}
     </div>
   );
 }

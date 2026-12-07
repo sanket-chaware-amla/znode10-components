@@ -1992,6 +1992,115 @@
   padding: 6px 12px;
   font-size: 13px;
 }
+.znc-lookup-footer {
+  margin: 4px -4px -4px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--znc-color-border-subtle);
+  background: var(--znc-color-page-background);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--znc-color-text-secondary);
+  border-radius: 0 0 var(--znc-radius-floating) var(--znc-radius-floating);
+}
+
+/* ---------- Record select (rich rows) ---------- */
+.znc-record-prefix {
+  color: var(--znc-color-text-secondary);
+  white-space: nowrap;
+}
+.znc-record-popup .ant-select-item-option {
+  padding: 0;
+  min-height: 0;
+  border-radius: var(--znc-radius-control);
+  background: transparent;
+}
+.znc-record-popup .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: var(--znc-color-page-background);
+}
+.znc-record-popup .ant-select-item-option:has(.znc-record-row--on) {
+  background: var(--znc-soft-bg);
+}
+.znc-record-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+.znc-record-tile {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--znc-radius-control);
+  background: var(--znc-color-neutral-fill);
+  color: var(--znc-color-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.znc-record-tile--all {
+  background: var(--znc-primary);
+  color: #ffffff;
+  font-size: 14px;
+}
+.znc-record-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.znc-record-name,
+.znc-record-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.znc-record-name {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--znc-color-text);
+}
+.znc-record-row--all .znc-record-name {
+  font-weight: 700;
+  color: var(--znc-primary-text);
+}
+.znc-record-desc {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--znc-color-text-secondary);
+}
+.znc-record-tag {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--znc-color-border);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--znc-color-text-secondary);
+}
+.znc-record-check {
+  flex: none;
+  font-size: 14px;
+  color: var(--znc-primary-text);
+}
+.znc-record-branch {
+  position: absolute;
+  top: 0;
+  height: 22px;
+  width: 10px;
+  margin-inline-start: -16px;
+  border-inline-start: 1px solid var(--znc-color-border);
+  border-bottom: 1px solid var(--znc-color-border);
+  border-end-start-radius: 4px;
+}
 
 /* ---------- Locale ---------- */
 .znc-locale.ant-btn {

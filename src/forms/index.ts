@@ -32,6 +32,7 @@ export {
   type LookupOption,
   type LookupPage,
 } from "./LookupSelect";
+export { RecordSelect, recordInitials, type RecordSelectProps, type RecordOption, type RecordPage, type RecordAllOption } from "./RecordSelect";
 export { ChoiceTiles, type ChoiceTilesProps, type ChoiceTile } from "./ChoiceTiles";
 export {
   SchedulePicker,

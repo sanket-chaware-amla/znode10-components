@@ -493,6 +493,41 @@ const loadStores = async (q: string, page: number, pageSize: number): Promise<Lo
 Nothing loads until the list opens; it then loads page 1, and the next page when the list is scrolled to the end. Add `multiple` for
 several values and `knownLabels` so chosen values show their names without loading their page.
 
+### Record picker (rich rows, loads as you scroll)
+
+```tsx
+import { RecordSelect, type RecordPage } from "@znode/components";
+
+const loadStores = async (q: string, page: number, pageSize: number): Promise<RecordPage> => {
+  const res = await api.stores({ q, page, pageSize });           // your service call
+  return {
+    items: res.items.map((s) => ({
+      value: s.id,
+      label: s.name,
+      description: `Code: ${s.code}`,
+      children: s.bStores.map((b) => ({ value: b.id, label: b.name, description: `Code: ${b.code}`, tag: "B Store" })),
+    })),
+    hasMore: res.hasMore,
+  };
+};
+
+<RecordSelect
+  aria-label="Store"
+  prefix="Store:"
+  value={storeId}
+  allOption={{ value: "all", label: "All Stores" }}
+  searchPlaceholder="Search Stores"
+  footerHint="Search by Store Name or Store Code. Choosing a Store includes its B Stores."
+  load={loadStores}
+  onChange={(id, label, record) => setStoreId(id)}
+/>
+```
+
+Each row shows an initials tile (or your `avatar`), the name, a `description` line, an optional outlined `tag` and its `children`
+indented under it. Nothing loads until the list opens; the next page loads when the list is scrolled to the end. While the list is open the
+box shows `searchPlaceholder` and the chosen row keeps its tick. Pass `cacheKey` when the list behind it changes (an Account picker
+limited to the chosen Store), and `knownLabels` for values chosen elsewhere.
+
 ### Schedule (start and end date)
 
 ```tsx
@@ -609,7 +644,7 @@ const phone = useMediaQuery(PHONE_QUERY);
 
 | Area | Components |
 |---|---|
-| Forms | `FormField`, `FormGrid`, `TextInput`, `PasswordInput`, `TextArea`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Button`, `SearchInput`, `QuickFilterButton`, `StatusFilter`, `FilterChip`, `AppliedFilters`, `Hint`, `HelpTip`, `ColorField`, `LookupSelect`, `ChoiceTiles`, `SchedulePicker`, `ScheduleSummary`, `LocaleControl` |
+| Forms | `FormField`, `FormGrid`, `TextInput`, `PasswordInput`, `TextArea`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Button`, `SearchInput`, `QuickFilterButton`, `StatusFilter`, `FilterChip`, `AppliedFilters`, `Hint`, `HelpTip`, `ColorField`, `LookupSelect`, `RecordSelect`, `ChoiceTiles`, `SchedulePicker`, `ScheduleSummary`, `LocaleControl` |
 | Filters | `FilterBuilder`, `DateRangeFilter`, `DateRangeInputs`, `DateRangesPanel`, `MultiPicker`, plus `applyFilters`, `presetRange`, `currentRange`, `rangeText` |
 | Layout | `AppShell`, `TopBar`, `ProfileButton`, `ShellIconButton`, `PageHeader`, `Card`, `CardHeader`, `AddPageHeader`, `SaveActions` |
 | Navigation | `Sidebar`, `ShellSearch`, `PageTabs`, `ListPager`, `ManageCrumbs` |
